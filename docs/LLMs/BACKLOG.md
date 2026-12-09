@@ -12,7 +12,7 @@ Target EFI tree and planned table names: [EFI-END-STATE.md](https://github.com/o
   2. Whether macOS wakes the machine spontaneously or fails to wake. Without a failing symptom there is nothing to fix.
   3. REA of Apple's `IOPMrootDomain` / `AppleACPIPlatform` for how `_PRW` GPE numbers and the "instant wake" check are consumed (parity target stated as "a real Mac does X").
   4. The Linux ground truth: `/proc/acpi/wakeup` on Omarchy (bridge task).
-- **Blocked by:** the sleep/wake test row in the control plane's COMPATIBILITY_MATRIX; Ryzentosh-PLATFORM owns sleep behaviour, so the Lead there must ask for it.
+- **Blocked by:** the sleep/wake test row in the control plane's COMPATIBILITY_MATRIX; Ryzentosh-PLATFORM owns sleep behaviour, so its Project Architect must ask for it.
 
 ## 2. dGPU power-down: `SSDT-GPU-PM-B650EI` (name from EFI-END-STATE.md, provisional)
 
@@ -21,7 +21,7 @@ Target EFI tree and planned table names: [EFI-END-STATE.md](https://github.com/o
 - **Evidence needed before any table:**
   1. ADR-0005 accepted (it is "proposed, leaning to B"; needs bridge task 0004's idle-power numbers: the owner measured 30–50 W idle at 2560×1440@240 on Linux, to be verified).
   2. What the firmware already provides on the dGPU's slot: whether it has `_PR0`/`_PS3`/a power resource, or only `_PS0`/`_PS3` stubs (decode that part of the DSDT; SSDT `CPMCMN` / `CPMDFIG2` family also carry AMD CPM code to read).
-  3. What the macOS consumer expects (`IOPCIDevice` PM, the AMD driver's runtime-suspend path): from the Ryzentosh-GPU Lead's RE (dGPU + iGPU in one repo), never copied.
+  3. What the macOS consumer expects (`IOPCIDevice` PM, the AMD driver's runtime-suspend path): from Ryzentosh-GPU's reverse-engineering notes (dGPU + iGPU in one repo), never copied.
   4. A hardware test plan that cannot lose the display: the board's iGPU output must be proven first (RB-0005b).
 - **Blocked by:** ADR-0005, Ryzentosh-GPU design. No table before that.
 
@@ -34,4 +34,4 @@ Target EFI tree and planned table names: [EFI-END-STATE.md](https://github.com/o
 
 ## Tracking
 
-Open one GitHub issue per item when its first evidence item is gathered, labelled with the owning Lead's repo. This file is the index only.
+Open one issue per item in ownback/Ryzentosh (AI-discovered work) with Target component set to the owning component, when its first evidence item is gathered; human reports stay in the component repo. This file is the index only.
