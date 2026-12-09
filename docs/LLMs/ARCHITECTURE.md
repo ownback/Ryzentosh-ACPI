@@ -1,6 +1,6 @@
 # ARCHITECTURE: Ryzentosh-ACPI
 
-Maintained by repo-cartographer. Updated 2026-11-27 (issue #1).
+Refreshed by repo-scout for the Project Architect. Updated 2026-11-27 (issue #1).
 
 ## Components
 
